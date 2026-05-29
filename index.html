@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPSC Content Organizer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- PDF.js for PDF parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Tesseract.js for OCR on images -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.3/tesseract.min.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-block">
+        <span class="logo-icon">◈</span>
+        <div>
+          <h1 class="site-title">UPSC Organizer</h1>
+          <p class="site-tagline">Intelligent Content Classification &amp; Notes Engine</p>
+        </div>
+      </div>
+      <div class="header-stats" id="headerStats" style="display:none;">
+        <div class="stat-pill"><span id="statFiles">0</span> Files</div>
+        <div class="stat-pill"><span id="statSubjects">0</span> Subjects</div>
+        <div class="stat-pill"><span id="statTopics">0</span> Topics</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- UPLOAD ZONE -->
+  <section class="upload-section" id="uploadSection">
+    <div class="upload-zone" id="dropZone">
+      <div class="upload-icon">⬆</div>
+      <h2 class="upload-title">Drop your study material here</h2>
+      <p class="upload-sub">PDFs, JPEGs, PNGs — magazines, PIB articles, notes, summaries</p>
+      <label class="upload-btn" for="fileInput">
+        Browse Files
+        <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png" hidden />
+      </label>
+      <p class="upload-hint">Claude AI will extract, classify, and organize everything into UPSC-structured notes</p>
+    </div>
+
+    <!-- Processing Queue -->
+    <div class="queue-panel" id="queuePanel" style="display:none;">
+      <h3 class="queue-title">Processing Queue</h3>
+      <div class="queue-list" id="queueList"></div>
+      <div class="queue-actions">
+        <button class="btn-primary" id="processBtn">Analyze &amp; Organize</button>
+        <button class="btn-ghost" id="clearQueueBtn">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar-wrap" id="progressWrap" style="display:none;">
+    <div class="progress-label" id="progressLabel">Initializing...</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-sub" id="progressSub"></div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <main class="dashboard" id="dashboard" style="display:none;">
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="topicSearch" placeholder="Search topics, facts, keywords…" class="search-input" />
+        <button class="search-clear" id="searchClear" style="display:none;">✕</button>
+      </div>
+      <div class="toolbar-right">
+        <button class="btn-ghost btn-sm" id="expandAllBtn">Expand All</button>
+        <button class="btn-ghost btn-sm" id="collapseAllBtn">Collapse All</button>
+        <button class="btn-ghost btn-sm" id="addMoreBtn">+ Add Files</button>
+        <button class="btn-ghost btn-sm" id="exportBtn">⤓ Export Notes</button>
+      </div>
+    </div>
+
+    <!-- Subject Filter Pills -->
+    <div class="subject-filter" id="subjectFilter"></div>
+
+    <!-- Content Grid -->
+    <div class="content-area" id="contentArea"></div>
+
+  </main>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="empty-icon">◎</div>
+    <p>No topics match your search. Try different keywords.</p>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
